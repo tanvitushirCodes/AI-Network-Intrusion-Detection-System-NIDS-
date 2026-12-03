@@ -1,0 +1,33 @@
+Loading cic data ...
+  using cached cleaned data (cic_clean_20000.pkl); delete it to rebuild
+Label
+BENIGN        20000
+DDoS          20000
+PortScan      19082
+DoS           16444
+BruteForce    11112
+DoS-Slow      10948
+WebAttack      2166
+Bot            1954 
+75 features
+Training Random Forest ...
+Training multi-view autoencoder on benign traffic only ...
+Training Isolation Forest baseline ...
+Sensitivity trade-off curve ...
+Leave-one-attack-out experiment ...
+  BruteForce   RF-only  13.1%  IForest   0.0%  flow-view  21.9%  multi-view AE   0.3%  hybrid  13.3% (named unknown   0.2%)
+  DDoS         RF-only  63.8%  IForest   0.0%  flow-view  69.4%  multi-view AE  98.3%  hybrid  99.2% (named unknown  36.2%)
+  DoS          RF-only   2.7%  IForest   0.2%  flow-view  75.0%  multi-view AE  97.4%  hybrid  97.6% (named unknown  95.9%)
+  DoS-Slow     RF-only   6.8%  IForest  38.1%  flow-view  79.2%  multi-view AE  56.1%  hybrid  61.3% (named unknown  56.0%)
+  PortScan     RF-only   0.3%  IForest   0.2%  flow-view   0.3%  multi-view AE  97.6%  hybrid  97.7% (named unknown  97.6%)
+  WebAttack    RF-only   4.0%  IForest   0.0%  flow-view   0.0%  multi-view AE   0.0%  hybrid   4.0% (named unknown   0.0%)
+  Bot          RF-only   0.0%  IForest   0.3%  flow-view   0.1%  multi-view AE   0.0%  hybrid   0.0% (named unknown   0.0%)
+
+=== Results ===
+RF macro-F1 on known attacks : 0.9966
+Hybrid false-positive rate   : 1.50%
+Known-attack detection       : 99.93%
+Zero-day (Bot) detection: RF-only 0.00% -> hybrid 0.00%
+Latency per flow             : 0.014 ms
+
+Saved ids_bundle.joblib, metrics.json, stream of 5400 flows.

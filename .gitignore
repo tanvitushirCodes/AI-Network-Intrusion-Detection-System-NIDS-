@@ -1,0 +1,21 @@
+# Python / environment
+.venv/
+__pycache__/
+*.pyc
+
+# IDE and tool settings
+.idea/
+.junie/
+.claude/
+
+# Guides and presentation (kept local)
+documents/
+
+# Data: download CIC-IDS2017 yourself (see README); cleaned-data cache is rebuilt by train.py
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.pkl
+
+# Live capture: your own network's traffic and the model trained on it
+data/live/
+models/live_bundle.joblib

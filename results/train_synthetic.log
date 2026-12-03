@@ -1,0 +1,28 @@
+Loading synthetic data ...
+Label
+BENIGN        40000
+PortScan       6000
+DDoS           6000
+BruteForce     3000
+Slowloris      3000
+Bot            2000 
+27 features
+Training Random Forest ...
+Training multi-view autoencoder on benign traffic only ...
+Training Isolation Forest baseline ...
+Sensitivity trade-off curve ...
+Leave-one-attack-out experiment ...
+  Bot          RF-only   0.0%  IForest   0.5%  flow-view 100.0%  multi-view AE 100.0%  hybrid 100.0% (named unknown 100.0%)
+  BruteForce   RF-only   0.0%  IForest   0.1%  flow-view   0.1%  multi-view AE 100.0%  hybrid 100.0% (named unknown 100.0%)
+  DDoS         RF-only   0.0%  IForest  28.9%  flow-view  99.5%  multi-view AE 100.0%  hybrid 100.0% (named unknown 100.0%)
+  PortScan     RF-only   6.6%  IForest 100.0%  flow-view 100.0%  multi-view AE 100.0%  hybrid 100.0% (named unknown 100.0%)
+  Slowloris    RF-only   5.7%  IForest 100.0%  flow-view 100.0%  multi-view AE 100.0%  hybrid 100.0% (named unknown 100.0%)
+
+=== Results ===
+RF macro-F1 on known attacks : 1.0000
+Hybrid false-positive rate   : 1.04%
+Known-attack detection       : 100.00%
+Zero-day (Slowloris) detection: RF-only 3.70% -> hybrid 100.00%
+Latency per flow             : 0.008 ms
+
+Saved ids_bundle.joblib, metrics.json, stream of 5000 flows.

@@ -1,0 +1,308 @@
+{
+  "source": "synthetic",
+  "holdout": [
+    "Slowloris"
+  ],
+  "features": [
+    "Destination Port",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Packet Length Std",
+    "Average Packet Size",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Fwd IAT Mean",
+    "Down/Up Ratio",
+    "Init_Win_bytes_forward",
+    "FIN Flag Count",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count",
+    "ACK Flag Count",
+    "URG Flag Count",
+    "Src Flows/min",
+    "Src Distinct Dst Ports/min",
+    "Src Distinct Dst IPs/min",
+    "Src Same-Port Flows/min"
+  ],
+  "rf_features": [
+    "Destination Port",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Packet Length Std",
+    "Average Packet Size",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Fwd IAT Mean",
+    "Down/Up Ratio",
+    "Init_Win_bytes_forward",
+    "FIN Flag Count",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count",
+    "ACK Flag Count",
+    "URG Flag Count"
+  ],
+  "n_train": 39900,
+  "n_test": 17100,
+  "n_unseen": 3000,
+  "threshold": 350.0833435058594,
+  "latency_ms_per_flow": 0.007636527363176165,
+  "rf_accuracy": 1.0,
+  "rf_macro_f1": 1.0,
+  "rf_report": {
+    "BENIGN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12000.0
+    },
+    "Bot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 600.0
+    },
+    "BruteForce": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 900.0
+    },
+    "DDoS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1800.0
+    },
+    "PortScan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1800.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 17100.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 17100.0
+    }
+  },
+  "hybrid": {
+    "false_positive_rate": 0.010416666666666666,
+    "known_attack_detection_rate": 1.0,
+    "zero_day_detection_rate": 1.0,
+    "zero_day_flagged_as_unknown": 1.0,
+    "rf_only_zero_day_detection_rate": 0.037,
+    "ae_only_zero_day_detection_rate": 1.0,
+    "ae_only_false_positive_rate": 0.010416666666666666,
+    "iforest_only_false_positive_rate": 0.00825,
+    "iforest_only_zero_day_detection_rate": 1.0
+  },
+  "window_features": [
+    "Src Flows/min",
+    "Src Distinct Dst Ports/min",
+    "Src Distinct Dst IPs/min",
+    "Src Same-Port Flows/min"
+  ],
+  "tradeoff": [
+    {
+      "quantile": 0.9,
+      "false_positive_rate": 0.09908333333333333,
+      "known_attack_detection": 1.0,
+      "zero_day_detection": 1.0
+    },
+    {
+      "quantile": 0.95,
+      "false_positive_rate": 0.043666666666666666,
+      "known_attack_detection": 1.0,
+      "zero_day_detection": 1.0
+    },
+    {
+      "quantile": 0.97,
+      "false_positive_rate": 0.02775,
+      "known_attack_detection": 1.0,
+      "zero_day_detection": 1.0
+    },
+    {
+      "quantile": 0.98,
+      "false_positive_rate": 0.018416666666666668,
+      "known_attack_detection": 1.0,
+      "zero_day_detection": 1.0
+    },
+    {
+      "quantile": 0.99,
+      "false_positive_rate": 0.010416666666666666,
+      "known_attack_detection": 1.0,
+      "zero_day_detection": 1.0
+    },
+    {
+      "quantile": 0.995,
+      "false_positive_rate": 0.005833333333333334,
+      "known_attack_detection": 1.0,
+      "zero_day_detection": 1.0
+    },
+    {
+      "quantile": 0.999,
+      "false_positive_rate": 0.0,
+      "known_attack_detection": 1.0,
+      "zero_day_detection": 0.037
+    }
+  ],
+  "confusion": {
+    "true": [
+      "BENIGN",
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan",
+      "Slowloris"
+    ],
+    "pred": [
+      "BENIGN",
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan",
+      "UNKNOWN"
+    ],
+    "matrix": [
+      [
+        11875,
+        0,
+        0,
+        0,
+        0,
+        125
+      ],
+      [
+        0,
+        600,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        899,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1799,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1800,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3000
+      ]
+    ]
+  },
+  "leave_one_attack_out": [
+    {
+      "attack": "Bot",
+      "n": 600,
+      "rf_only": 0.0,
+      "iforest_only": 0.005,
+      "flow_view_only": 1.0,
+      "ae_only": 1.0,
+      "hybrid": 1.0,
+      "labelled_unknown": 1.0,
+      "rf_mostly_called_it": "BENIGN",
+      "behaviour_view_only": 1.0,
+      "rate_view_only": 0.0
+    },
+    {
+      "attack": "BruteForce",
+      "n": 900,
+      "rf_only": 0.0,
+      "iforest_only": 0.0011111111111111111,
+      "flow_view_only": 0.0011111111111111111,
+      "ae_only": 1.0,
+      "hybrid": 1.0,
+      "labelled_unknown": 1.0,
+      "rf_mostly_called_it": "BENIGN",
+      "behaviour_view_only": 1.0,
+      "rate_view_only": 0.0
+    },
+    {
+      "attack": "DDoS",
+      "n": 1800,
+      "rf_only": 0.0,
+      "iforest_only": 0.28944444444444445,
+      "flow_view_only": 0.995,
+      "ae_only": 1.0,
+      "hybrid": 1.0,
+      "labelled_unknown": 1.0,
+      "rf_mostly_called_it": "BENIGN",
+      "behaviour_view_only": 1.0,
+      "rate_view_only": 0.0
+    },
+    {
+      "attack": "PortScan",
+      "n": 1800,
+      "rf_only": 0.0661111111111111,
+      "iforest_only": 1.0,
+      "flow_view_only": 1.0,
+      "ae_only": 1.0,
+      "hybrid": 1.0,
+      "labelled_unknown": 1.0,
+      "rf_mostly_called_it": "BENIGN",
+      "behaviour_view_only": 1.0,
+      "rate_view_only": 0.0
+    },
+    {
+      "attack": "Slowloris",
+      "n": 3000,
+      "rf_only": 0.05733333333333333,
+      "iforest_only": 1.0,
+      "flow_view_only": 1.0,
+      "ae_only": 1.0,
+      "hybrid": 1.0,
+      "labelled_unknown": 1.0,
+      "rf_mostly_called_it": "BENIGN",
+      "behaviour_view_only": 1.0,
+      "rate_view_only": 0.0
+    }
+  ]
+}
